@@ -68,6 +68,34 @@ export WL_SQL_USER=ledger-bot
 export WL_SQL_PWD=your-password
 ```
 
+#### CORS Configuration
+
+When a frontend application is served from a different origin, configure the
+allowed origins and methods through environment variables (no code change
+required):
+
+- `WL_CORS_ORIGINS` - semicolon-separated list of allowed origins
+  (default: `http://localhost:5173`). Use `*` to allow any origin.
+- `WL_CORS_METHODS` - semicolon-separated list of allowed HTTP methods
+  (default: `*`, meaning any method).
+
+Windows (PowerShell):
+```powershell
+$env:WL_CORS_ORIGINS="https://app.example.com;https://admin.example.com"
+$env:WL_CORS_METHODS="GET;POST;PUT;DELETE"
+```
+
+Linux/macOS:
+```bash
+export WL_CORS_ORIGINS="https://app.example.com;https://admin.example.com"
+export WL_CORS_METHODS="GET;POST;PUT;DELETE"
+```
+
+Note: when `WL_CORS_ORIGINS` is set to `*`, credentials are not allowed (the
+browser specification forbids `AllowAnyOrigin` together with
+`AllowCredentials`). Use an explicit origin list when the client needs to send
+cookies or the `wl-access` / `wl-secret` headers with credentials.
+
 #### 3. Run the Backend
 
 Navigate to the web directory and run:
