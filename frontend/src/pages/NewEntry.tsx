@@ -16,6 +16,14 @@ const schema = z.object({
   description: z.string().optional(),
 })
 
+type NewEntryFormValues = {
+  amount: number
+  givenTime: { toDate: () => Date } | Date
+  type: string
+  category?: string
+  description?: string
+}
+
 export default function NewEntry() {
   const [form] = Form.useForm()
   const queryClient = useQueryClient()
@@ -32,10 +40,11 @@ export default function NewEntry() {
     onError: (e) => message.error(`创建失败: ${String(e)}`),
   })
 
-  const onFinish = (values: any) => {
+  const onFinish = (values: NewEntryFormValues) => {
+    const givenTime = 'toDate' in values.givenTime ? values.givenTime.toDate() : values.givenTime
     const parse = schema.safeParse({
       amount: values.amount,
-      givenTime: values.givenTime?.toDate?.() ?? values.givenTime,
+      givenTime,
       type: values.type,
       category: values.category,
       description: values.description,

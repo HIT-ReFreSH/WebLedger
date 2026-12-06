@@ -1,5 +1,21 @@
 /* WebLedger 全局样式 - 现代化设计 */
 
+:root {
+  --app-bg: #f5f7fa;
+  --app-surface: #ffffff;
+  --app-text: #1f2937;
+  --app-muted: #64748b;
+  --app-nav-bg: rgba(255, 255, 255, 0.96);
+}
+
+[data-theme='dark'] {
+  --app-bg: #0f172a;
+  --app-surface: #111827;
+  --app-text: #e2e8f0;
+  --app-muted: #94a3b8;
+  --app-nav-bg: rgba(17, 24, 39, 0.96);
+}
+
 /* 重置基础样式 */
 *,
 *::before,
@@ -21,7 +37,8 @@ body {
     'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #f5f7fa;
+  background: var(--app-bg);
+  color: var(--app-text);
 }
 
 #root {
@@ -193,4 +210,185 @@ body {
   .ant-breadcrumb-link {
     max-width: none;
   }
+}
+
+/* 布局主题变量 */
+.app-shell,
+.app-main,
+.app-content {
+  background: var(--app-bg);
+  transition: background 0.3s ease;
+}
+
+.app-header,
+.app-footer {
+  background: var(--app-surface);
+  transition: background 0.3s ease;
+}
+
+.app-main {
+  transition: margin-left 0.3s ease, background 0.3s ease;
+}
+
+.app-content {
+  padding: 32px;
+  min-height: calc(100vh - 150px);
+}
+
+.app-footer {
+  padding: 20px;
+}
+
+.theme-toggle.ant-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 移动端底部导航：默认隐藏 */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0 !important;
+  }
+
+  .ant-layout-sider {
+    display: none !important;
+  }
+
+  .app-header {
+    padding: 12px 16px !important;
+  }
+
+  .app-content {
+    padding: 16px 12px 96px !important;
+  }
+
+  .app-footer {
+    padding: 16px 12px 88px !important;
+  }
+
+  .ant-btn,
+  .ant-input,
+  .ant-input-password,
+  .ant-input-number,
+  .ant-select-selector,
+  .ant-picker {
+    min-height: 44px;
+  }
+
+  .ant-form-item-control-input {
+    min-height: 44px;
+  }
+
+  .ant-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .ant-table-thead > tr > th,
+  .ant-table-tbody > tr > td {
+    padding: 10px 8px !important;
+    white-space: nowrap;
+  }
+
+  .ant-card {
+    border-radius: 10px;
+  }
+
+  .ant-card-body {
+    padding: 16px !important;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    height: 64px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--app-nav-bg);
+    border-top: 1px solid var(--app-muted);
+    backdrop-filter: blur(12px);
+  }
+
+  .mobile-nav-item {
+    flex: 1;
+    min-width: 60px;
+    min-height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--app-muted);
+    text-decoration: none;
+    font-size: 12px;
+    line-height: 1.2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-nav-item .anticon {
+    font-size: 20px;
+  }
+
+  .mobile-nav-item.active {
+    color: #1890ff;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 10px 12px !important;
+  }
+
+  .header-narrow .ant-breadcrumb {
+    font-size: 12px;
+  }
+
+  .ant-statistic-title {
+    font-size: 12px !important;
+  }
+
+  .ant-statistic-content-value {
+    font-size: 20px !important;
+  }
+}
+
+/* 深色模式下的自定义覆盖 */
+[data-theme='dark'] body {
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+[data-theme='dark'] .ant-table-thead > tr > th {
+  background: #1f2937 !important;
+  color: #e2e8f0 !important;
+}
+
+[data-theme='dark'] .ant-table-tbody > tr:hover > td {
+  background: #1f2937 !important;
+}
+
+[data-theme='dark'] .ant-card-hoverable:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme='dark'] .mobile-bottom-nav {
+  border-top-color: #334155;
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #0f172a;
 }

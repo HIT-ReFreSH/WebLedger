@@ -12,9 +12,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider } from '@tanstack/react-router'
-import { ConfigProvider } from 'antd'
-import zhCN from 'antd/locale/zh_CN'
 import { router } from './router'
+import { AppThemeProvider } from './theme/AppThemeProvider'
 
 /**
  * TanStack Query client for managing server state
@@ -32,18 +31,10 @@ const queryClient = new QueryClient()
  */
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ConfigProvider
-      locale={zhCN}
-      theme={{
-        token: {
-          colorPrimary: '#1890ff',
-          borderRadius: 6,
-        },
-      }}
-    >
+    <AppThemeProvider>
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} />
       </QueryClientProvider>
-    </ConfigProvider>
+    </AppThemeProvider>
   </StrictMode>,
 )
