@@ -12,7 +12,7 @@ import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 
 const { Header, Sider, Content, Footer } = Layout
-const { Text, Title } = Typography
+const { Text } = Typography
 
 export function AppLayout() {
   const routerState = useRouterState()

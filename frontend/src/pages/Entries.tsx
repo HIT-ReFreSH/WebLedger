@@ -36,7 +36,6 @@ export default function Entries() {
   })
 
   const rows: RecordedEntry[] = data ?? []
-  const totalAmount = rows.reduce((sum, r) => sum + r.amount, 0)
   const incomeAmount = rows.filter(r => r.amount > 0).reduce((sum, r) => sum + r.amount, 0)
   const outcomeAmount = rows.filter(r => r.amount < 0).reduce((sum, r) => sum + r.amount, 0)
 

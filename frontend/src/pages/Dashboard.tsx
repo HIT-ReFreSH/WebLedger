@@ -1,4 +1,4 @@
-import { Card, Col, Row, Statistic, Typography, Table, Progress, Badge, Tag, Spin, Alert, Empty } from 'antd'
+import { Card, Col, Row, Statistic, Typography, Table, Progress, Badge, Tag, Spin, Alert } from 'antd'
 import { ArrowUpOutlined, ArrowDownOutlined, DollarOutlined, FileTextOutlined } from '@ant-design/icons'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
@@ -56,7 +56,6 @@ export default function Dashboard() {
   const outcome = entries.filter((e) => e.amount < 0).reduce((a, b) => a + b.amount, 0)
   const incomeCount = entries.filter((e) => e.amount > 0).length
   const outcomeCount = entries.filter((e) => e.amount < 0).length
-  const hasData = entries.length > 0
 
   if (isLoading) {
     return <div style={{ textAlign: 'center', padding: '50px' }}><Spin size="large" tip="加载中..." /></div>
