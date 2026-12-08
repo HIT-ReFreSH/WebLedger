@@ -33,7 +33,7 @@ export default function Categories() {
     onError: (e) => message.error(`删除失败: ${String(e)}`),
   })
 
-  const onFinish = (values: any) => {
+  const onFinish = (values: { name: string; superCategory?: string | null }) => {
     const c: Category = {
       name: values.name,
       superCategory: values.superCategory || null,

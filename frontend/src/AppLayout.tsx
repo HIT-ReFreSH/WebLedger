@@ -1,4 +1,4 @@
-import { Layout, Menu, Input, Space, Typography, theme, Breadcrumb, Tooltip } from 'antd'
+import { Layout, Menu, Input, Space, Typography, theme, Breadcrumb, Tooltip, Button } from 'antd'
 import {
   DashboardOutlined,
   UnorderedListOutlined,
@@ -7,12 +7,15 @@ import {
   TagsOutlined,
   KeyOutlined,
   LockOutlined,
+  MoonOutlined,
+  SunOutlined,
 } from '@ant-design/icons'
 import { Link, Outlet, useRouterState } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
+import { useAppTheme } from './theme/themeContext'
 
 const { Header, Sider, Content, Footer } = Layout
-const { Text, Title } = Typography
+const { Text } = Typography
 
 export function AppLayout() {
   const routerState = useRouterState()
@@ -20,6 +23,7 @@ export function AppLayout() {
   const [accessName, setAccessName] = useState<string>(localStorage.getItem('wl-access') || '')
   const [secret, setSecret] = useState<string>(localStorage.getItem('wl-secret') || '')
   const { token } = theme.useToken()
+  const { mode, toggleMode } = useAppTheme()
 
   useEffect(() => {
     localStorage.setItem('wl-access', accessName)
@@ -47,7 +51,7 @@ export function AppLayout() {
   }
 
   return (
-    <Layout style={{ minHeight: '100vh', background: '#f5f7fa' }}>
+    <Layout className="app-shell">
       <Sider
         collapsible
         collapsed={collapsed}
@@ -112,11 +116,10 @@ export function AppLayout() {
           ]}
         />
       </Sider>
-      <Layout style={{ marginLeft: collapsed ? 80 : 200, transition: 'all 0.3s', background: '#f5f7fa' }}>
+      <Layout className="app-main" style={{ marginLeft: collapsed ? 80 : 200 }}>
         <Header
+          className="app-header"
           style={{
-            background: '#fff',
-            padding: '12px 32px',
             borderBottom: `1px solid ${token.colorBorderSecondary}`,
             position: 'sticky',
             top: 0,
@@ -136,6 +139,13 @@ export function AppLayout() {
           }}>
             <Breadcrumb items={getBreadcrumb()} style={{ flex: '0 1 auto', minWidth: 0 }} />
             <Space size="middle" style={{ flex: '0 0 auto', whiteSpace: 'nowrap' }}>
+              <Button
+                className="theme-toggle"
+                shape="circle"
+                icon={mode === 'dark' ? <SunOutlined /> : <MoonOutlined />}
+                onClick={toggleMode}
+                aria-label={mode === 'dark' ? '切换到浅色模式' : '切换到深色模式'}
+              />
               <Text type="secondary" style={{ fontSize: '14px', fontWeight: 500 }} className="access-label">
                 <LockOutlined /> 访问控制
               </Text>
@@ -163,8 +173,23 @@ export function AppLayout() {
 
           {/* 窄屏布局：三行排列 */}
           <div className="header-narrow" style={{ display: 'none' }}>
-            <div style={{ marginBottom: '12px' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
+                marginBottom: '12px',
+              }}
+            >
               <Breadcrumb items={getBreadcrumb()} />
+              <Button
+                className="theme-toggle"
+                shape="circle"
+                icon={mode === 'dark' ? <SunOutlined /> : <MoonOutlined />}
+                onClick={toggleMode}
+                aria-label={mode === 'dark' ? '切换到浅色模式' : '切换到深色模式'}
+              />
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <Tooltip title="访问名称 (wl-access)">
@@ -189,21 +214,14 @@ export function AppLayout() {
             </div>
           </div>
         </Header>
-        <Content
-          style={{
-            padding: '32px',
-            minHeight: 'calc(100vh - 150px)',
-            background: '#f5f7fa',
-          }}
-        >
+        <Content className="app-content">
           <Outlet />
         </Content>
         <Footer
+          className="app-footer"
           style={{
             textAlign: 'center',
-            background: '#fff',
             borderTop: `1px solid ${token.colorBorderSecondary}`,
-            padding: '20px',
           }}
         >
           <Text type="secondary" style={{ fontSize: '14px' }}>
@@ -211,6 +229,37 @@ export function AppLayout() {
           </Text>
         </Footer>
       </Layout>
+      <nav className="mobile-bottom-nav" aria-label="移动端导航">
+        <Link to="/" className={`mobile-nav-item${selectedKey === 'dashboard' ? ' active' : ''}`}>
+          <DashboardOutlined />
+          <span>仪表盘</span>
+        </Link>
+        <Link
+          to="/entries"
+          className={`mobile-nav-item${selectedKey === 'entries' ? ' active' : ''}`}
+        >
+          <UnorderedListOutlined />
+          <span>条目</span>
+        </Link>
+        <Link
+          to="/entry/new"
+          className={`mobile-nav-item${selectedKey === 'new-entry' ? ' active' : ''}`}
+        >
+          <PlusCircleOutlined />
+          <span>记账</span>
+        </Link>
+        <Link
+          to="/categories"
+          className={`mobile-nav-item${selectedKey === 'categories' ? ' active' : ''}`}
+        >
+          <FolderOutlined />
+          <span>分类</span>
+        </Link>
+        <Link to="/types" className={`mobile-nav-item${selectedKey === 'types' ? ' active' : ''}`}>
+          <TagsOutlined />
+          <span>类型</span>
+        </Link>
+      </nav>
     </Layout>
   )
 }
